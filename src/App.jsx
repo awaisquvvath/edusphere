@@ -32,6 +32,7 @@ import AdminCertificates from './pages/AdminCertificates'
 import VerifyCertificate from './pages/VerifyCertificate'
 import AdminNotifications from './pages/AdminNotifications'
 import AdminCoupons from './pages/AdminCoupons'
+import AdminChangePassword from './pages/AdminChangePassword'
 
 import { supabase } from './lib/supabaseClient'
 
@@ -149,6 +150,7 @@ else if (path === '/checkout') pageName = 'Checkout'
 else if (path === '/forgot-password') pageName = 'Forgot Password'
 else if (path === '/reset-password') pageName = 'Reset Password'
 else if (path === '/verify-certificate') pageName = 'Verify Certificate'
+else if (path === '/admin/change-password') pageName = 'Change Password'
 else if (path === '*') pageName = 'Page Not Found'
 
 document.title = `EduSphere | ${pageName}`
@@ -296,6 +298,15 @@ return (
         </AuthRoute>
       }
     />
+
+    <Route
+  path="/admin/change-password"
+  element={
+    <AuthRoute requireAuth allowedRole="admin">
+      <AdminChangePassword />
+    </AuthRoute>
+  }
+/>
 
     <Route
       path="/learn/:courseId"

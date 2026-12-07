@@ -15,6 +15,7 @@ import {
   Award,
   Bell,
   TicketPercent,
+  KeyRound,
 } from 'lucide-react'
 import { supabase } from '../lib/supabaseClient'
 
@@ -90,6 +91,12 @@ export default function AdminSidebar({
       path: '/admin/notifications',
       key: 'notifications',
       icon: Bell,
+    },
+    {
+      label: 'Change Password',
+      path: '/admin/change-password',
+      key: 'password',
+      icon: KeyRound,
     },
   ]
 
